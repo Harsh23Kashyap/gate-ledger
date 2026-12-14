@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "worlds": 192,
+  "policy_masks": 768,
+  "finite_rank_checks": 160,
+  "scope": "Authored fixed Gaussian scores; no guarantee under shift or operational detector validation"
+}

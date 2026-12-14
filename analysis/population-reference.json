@@ -1,0 +1,20 @@
+{
+  "method": "Simpson4096segments on[1,9],60stepbisection; explanatory population control, not fitted threshold",
+  "rows": [
+    {
+      "rho": 0,
+      "stationary_gated_95th_percentile": 1.644853626951353,
+      "conditional_tail_at_global95": 0.04999999999998775
+    },
+    {
+      "rho": 0.5,
+      "stationary_gated_95th_percentile": 2.2385158156033107,
+      "conditional_tail_at_global95": 0.16174929689225648
+    },
+    {
+      "rho": 0.9,
+      "stationary_gated_95th_percentile": 2.4115961441093736,
+      "conditional_tail_at_global95": 0.299699305316189
+    }
+  ]
+}

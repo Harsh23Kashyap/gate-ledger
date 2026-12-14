@@ -1,0 +1,17 @@
+{
+  "stationary_worlds": 96,
+  "mean_gated_false_alarm_rate": {
+    "three_sigma": 0.005255283598560784,
+    "global_quantile": 0.16853836226222352,
+    "gated_quantile": 0.04903863071498885,
+    "population_global": 0.16927849375657872
+  },
+  "paired_gated_minus_global_pp": -11.949973154723468,
+  "worlds_above_5pct": {
+    "three_sigma": 0,
+    "global_quantile": 80,
+    "gated_quantile": 48,
+    "population_global": 81
+  },
+  "source": "Authored independent calibration/test Gaussian score streams; no network trace reproduction"
+}

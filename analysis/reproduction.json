@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "byte_identical_result_file": true,
+  "frozen_files": 5,
+  "source": "fresh generation of outcomes from same frozen raw inputs; no resampling or paper trace reproduction"
+}

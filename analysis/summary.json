@@ -1,0 +1,188 @@
+[
+  {
+    "rho": 0,
+    "shift": 0,
+    "worlds": 32,
+    "policies": {
+      "three_sigma": {
+        "gated_false_alarm_rate": 0.0012794366981524485,
+        "all_benign_false_alarm_rate": 0.00020345052083333332,
+        "conditional_recall": 0.3188518527279089,
+        "all_anomaly_recall": 0.051116943359375
+      },
+      "global_quantile": {
+        "gated_false_alarm_rate": 0.05102542231162773,
+        "all_benign_false_alarm_rate": 0.008138020833333334,
+        "conditional_recall": 0.795473216520373,
+        "all_anomaly_recall": 0.127410888671875
+      },
+      "gated_quantile": {
+        "gated_false_alarm_rate": 0.04860799499806819,
+        "all_benign_false_alarm_rate": 0.007741292317708333,
+        "conditional_recall": 0.7929554609582692,
+        "all_anomaly_recall": 0.1270751953125
+      },
+      "population_global": {
+        "gated_false_alarm_rate": 0.05058779617373145,
+        "all_benign_false_alarm_rate": 0.008066813151041666,
+        "conditional_recall": 0.7946183792291464,
+        "all_anomaly_recall": 0.12725830078125
+      }
+    }
+  },
+  {
+    "rho": 0,
+    "shift": 0.75,
+    "worlds": 32,
+    "policies": {
+      "three_sigma": {
+        "gated_false_alarm_rate": 0.011538917549856014,
+        "all_benign_false_alarm_rate": 0.0018412272135416667,
+        "conditional_recall": 0.6032641747073004,
+        "all_anomaly_recall": 0.09661865234375
+      },
+      "global_quantile": {
+        "gated_false_alarm_rate": 0.18669017444729918,
+        "all_benign_false_alarm_rate": 0.029754638671875,
+        "conditional_recall": 0.9484759268543519,
+        "all_anomaly_recall": 0.15191650390625
+      },
+      "gated_quantile": {
+        "gated_false_alarm_rate": 0.1833091663474062,
+        "all_benign_false_alarm_rate": 0.029195149739583332,
+        "conditional_recall": 0.9440037540365784,
+        "all_anomaly_recall": 0.151275634765625
+      },
+      "population_global": {
+        "gated_false_alarm_rate": 0.18413792614204733,
+        "all_benign_false_alarm_rate": 0.029347737630208332,
+        "conditional_recall": 0.9482633500183659,
+        "all_anomaly_recall": 0.151885986328125
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "shift": 0,
+    "worlds": 32,
+    "policies": {
+      "three_sigma": {
+        "gated_false_alarm_rate": 0.005660858742558373,
+        "all_benign_false_alarm_rate": 0.0009053548177083334,
+        "conditional_recall": 0.6173493088473759,
+        "all_anomaly_recall": 0.098846435546875
+      },
+      "global_quantile": {
+        "gated_false_alarm_rate": 0.15974014965558528,
+        "all_benign_false_alarm_rate": 0.025431315104166668,
+        "conditional_recall": 0.9645623974491567,
+        "all_anomaly_recall": 0.15447998046875
+      },
+      "gated_quantile": {
+        "gated_false_alarm_rate": 0.049412326105601104,
+        "all_benign_false_alarm_rate": 0.00787353515625,
+        "conditional_recall": 0.8647888994959414,
+        "all_anomaly_recall": 0.1385498046875
+      },
+      "population_global": {
+        "gated_false_alarm_rate": 0.1603805131931529,
+        "all_benign_false_alarm_rate": 0.025533040364583332,
+        "conditional_recall": 0.9645193263119585,
+        "all_anomaly_recall": 0.15447998046875
+      }
+    }
+  },
+  {
+    "rho": 0.5,
+    "shift": 0.75,
+    "worlds": 32,
+    "policies": {
+      "three_sigma": {
+        "gated_false_alarm_rate": 0.0498834300578872,
+        "all_benign_false_alarm_rate": 0.007944742838541666,
+        "conditional_recall": 0.8656887040847941,
+        "all_anomaly_recall": 0.138702392578125
+      },
+      "global_quantile": {
+        "gated_false_alarm_rate": 0.43708539138791724,
+        "all_benign_false_alarm_rate": 0.06960042317708333,
+        "conditional_recall": 0.9953676794241159,
+        "all_anomaly_recall": 0.159393310546875
+      },
+      "gated_quantile": {
+        "gated_false_alarm_rate": 0.20248536479969723,
+        "all_benign_false_alarm_rate": 0.032267252604166664,
+        "conditional_recall": 0.9748882311091882,
+        "all_anomaly_recall": 0.1561279296875
+      },
+      "population_global": {
+        "gated_false_alarm_rate": 0.43799735225792746,
+        "all_benign_false_alarm_rate": 0.06975301106770833,
+        "conditional_recall": 0.9953664034972827,
+        "all_anomaly_recall": 0.159393310546875
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "shift": 0,
+    "worlds": 32,
+    "policies": {
+      "three_sigma": {
+        "gated_false_alarm_rate": 0.008825555354971532,
+        "all_benign_false_alarm_rate": 0.00140380859375,
+        "conditional_recall": 0.9425126072301012,
+        "all_anomaly_recall": 0.15093994140625
+      },
+      "global_quantile": {
+        "gated_false_alarm_rate": 0.2948495148194576,
+        "all_benign_false_alarm_rate": 0.046925862630208336,
+        "conditional_recall": 1.0,
+        "all_anomaly_recall": 0.160125732421875
+      },
+      "gated_quantile": {
+        "gated_false_alarm_rate": 0.04909557104129727,
+        "all_benign_false_alarm_rate": 0.0078125,
+        "conditional_recall": 0.9968006722483028,
+        "all_anomaly_recall": 0.15960693359375
+      },
+      "population_global": {
+        "gated_false_alarm_rate": 0.29686717190285183,
+        "all_benign_false_alarm_rate": 0.047261555989583336,
+        "conditional_recall": 1.0,
+        "all_anomaly_recall": 0.160125732421875
+      }
+    }
+  },
+  {
+    "rho": 0.9,
+    "shift": 0.75,
+    "worlds": 32,
+    "policies": {
+      "three_sigma": {
+        "gated_false_alarm_rate": 0.07460364628189999,
+        "all_benign_false_alarm_rate": 0.011871337890625,
+        "conditional_recall": 0.998416646020764,
+        "all_anomaly_recall": 0.159881591796875
+      },
+      "global_quantile": {
+        "gated_false_alarm_rate": 0.789652683592951,
+        "all_benign_false_alarm_rate": 0.125640869140625,
+        "conditional_recall": 1.0,
+        "all_anomaly_recall": 0.160125732421875
+      },
+      "gated_quantile": {
+        "gated_false_alarm_rate": 0.28719926774375293,
+        "all_benign_false_alarm_rate": 0.045725504557291664,
+        "conditional_recall": 1.0,
+        "all_anomaly_recall": 0.160125732421875
+      },
+      "population_global": {
+        "gated_false_alarm_rate": 0.7921515248152208,
+        "all_benign_false_alarm_rate": 0.12604777018229166,
+        "conditional_recall": 1.0,
+        "all_anomaly_recall": 0.160125732421875
+      }
+    }
+  }
+]
