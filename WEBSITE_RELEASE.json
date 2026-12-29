@@ -1,6 +1,6 @@
 {
-  "site/app.js": "8214c79fd95651cb7dcac194f8edd80d92967e1413a2f8c0153f2913b02067bc",
-  "site/index.html": "fe6aadaddaa92f28dee3756092f23f5d2405aced3b2fe8de9879d9436fb021a1",
+  "site/app.js": "4951e7afbf62be1513df852761b1f751fb28410aa95c37aa9f6777020493e659",
+  "site/index.html": "a5a15bb778dc00f0f8f45f3777e332721e04be5e695792f68f2ae0977efb948f",
   "site/index.json": "4e02f8bd154697da5b36a3ff4a755caed43414ef53e25d2f1e54a9407c45eee5",
   "site/inputs/1000.json": "356f307e5f00c502f981512c2dcb52aeb939bea908fde68f247135861a92ac22",
   "site/inputs/1001.json": "529f8c785e73034feffbb0aadeba8914c14473e6f129e8e6ad515b05aa5a1236",
@@ -35,5 +35,5 @@
   "site/inputs/1030.json": "a9517a70cfc9383339169009444a775b27bb04efd3dbacd0d6fe2f5c9de3d767",
   "site/inputs/1031.json": "ffaaaab2525aaafd989109b83a62d8fdf549db6433dfd22a728d8ae090a8b8a2",
   "site/math.mjs": "90e657f386066a412eca8bb6158d791c228404ed520ef84fae43aaf4d20ac1bb",
-  "site/style.css": "1f79845fb6d2e1df4363af05a0e402bf0ad54488cec0cd2ffe55c95626a2cc28"
+  "site/style.css": "f1fb927b07d63dc0056832a2c59079847f8c8084a52cc8e3b4206337576c68b3"
 }

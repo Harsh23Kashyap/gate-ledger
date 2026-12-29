@@ -2,11 +2,11 @@ import {world,calibrate,countRows,parseCsv} from './math.mjs?v=90e657f38606';
 const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
 const names={global_quantile:'Global quantile · 5% target',gated_quantile:'Gate-matched · 5% target',three_sigma:'Global three-sigma',population_global:'Population normal reference'};
 let index,arrays,current,rho=0,shift=0,seed=1000,timer=null,phase=0,custom=null,requestId=0;
-const cache=new Map(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const drafts=new Map(),tabSaved=new Map();const cache=new Map(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const pct=(n,d)=>d?`${(100*n/d).toFixed(2)}%`:'undefined (no eligible rows)';
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play gate explanation';}
 function worldKey(){return `gate-ledger-v1/${seed}/${rho}/${shift}`;}
-function loadNote(){try{$('note').value=localStorage.getItem(worldKey())||'';$('notestatus').textContent='';}catch{$('note').value='';$('notestatus').textContent='Device storage unavailable. Include your note in an export.';}}
+function loadNote(){const key=worldKey();let saved=tabSaved.get(key)||'',unavailable=false;try{if(!tabSaved.has(key))saved=localStorage.getItem(key)||'';}catch{unavailable=true;}$('note').value=drafts.has(key)?drafts.get(key):saved;$('notestatus').textContent=drafts.has(key)?'Unsaved edit restored for this case.':unavailable?'Device storage unavailable. Notes can stay in this tab or be exported.':'';}
 function svgElement(tag,attrs,text){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el;}
 function draw(){
  const svg=$('scatter');for(const child of [...svg.children])if(!['title','desc'].includes(child.tagName))child.remove();
@@ -31,13 +31,15 @@ function draw(){
  svg.append(svgElement('text',{x:62,y:py(w.cutoff)-7},'global cutoff'));
  svg.append(svgElement('text',{x:475,y:py(matched.cutoff)-7},'gate-matched'));
 }
+function centerGate(){const wrap=document.querySelector('.chartwrap'),gate=$('scatter').querySelector('.gate-line');if(!gate)return;const x=Number(gate.getAttribute('d').match(/^M([\d.e+-]+)/)[1]);wrap.scrollLeft=Math.max(0,x*$('scatter').getBoundingClientRect().width/700-wrap.clientWidth/2);}
+new ResizeObserver(centerGate).observe(document.querySelector('.chartwrap'));
 function explanation(){
  const texts=['All points shown. Play explains selection in three steps.','1 / The trigger gate is fixed at X > 1. It is not fitted to test outcomes.','2 / Only gated flows reach anomaly review. Excluded anomalies are still missed.','3 / Apply the gate-matched cutoff inside that selected population. Counts below use every test row.'];
  $('motiontext').textContent=texts[phase];draw();
 }
 function render(){
  current=index.results.rows.find(r=>r.seed===seed&&r.rho===rho&&r.shift===shift);
- $('seedvalue').textContent=seed;
+ $('seedvalue').textContent=seed;$('seed').setAttribute('aria-valuetext','Saved seed '+seed);
  $('condition').textContent=shift?'Shifted population: calibration and test scores are not exchangeable. A 5% marginal rank guarantee does not apply.':'Stationary authored population: matching the gate aligns calibration and review populations. Individual realized rates can still exceed 5%.';
  $('condition').classList.toggle('shifted',!!shift);
  const first=current.policies.global_quantile;
@@ -51,7 +53,7 @@ function render(){
   top.append(label,number);const p=document.createElement('p');p.textContent=`${n.false_alerts}/${n.gated_benign} gated benign rows alerted · ${pct(n.false_alerts,n.benign)} of all benign rows. Anomaly recall: ${pct(n.true_alerts,n.gated_anomalies)} gated / ${pct(n.true_alerts,n.anomalies)} overall. Cutoff ${n.threshold.toFixed(3)}.`;
   div.append(top,p);$('policies').append(div);
  }
- loadNote();phase=0;explanation();
+ loadNote();phase=0;explanation();requestAnimationFrame(centerGate);
 }
 async function select(){
  stop();$('worldview').hidden=true;const selectedSeed=seed;const id=++requestId;$('export').disabled=true;$('loading').textContent='Loading saved inputs…';
@@ -68,12 +70,13 @@ async function start(){
 }
 $('retry').onclick=()=>index?select():start();
 for(const id of ['rho','shift'])for(const button of $(id).querySelectorAll('button'))button.onclick=()=>{for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));if(id==='rho')rho=Number(button.dataset.value);else shift=Number(button.dataset.value);select();};
-$('seed').oninput=()=>{seed=Number($('seed').value);$('seedvalue').textContent=seed;select();};
-$('play').onclick=()=>{if(timer){stop();return;}if(reduced.matches){$('motiontext').textContent='Reduced motion is active. Use Next step for the static explanation.';return;}phase=0;explanation();$('play').textContent='Stop explanation';timer=setInterval(()=>{phase++;explanation();if(phase===3)stop();},1100);};
+$('seed').oninput=()=>{seed=Number($('seed').value);$('seedvalue').textContent=seed;$('seed').setAttribute('aria-valuetext','Saved seed '+seed);select();};
+$('play').onclick=()=>{if(timer){stop();return;}if(reduced.matches){$('motiontext').textContent='Reduced motion is active. Use Next step for the static explanation.';return;}$('scatter').scrollIntoView({block:'center',behavior:'instant'});phase=0;explanation();$('play').textContent='Stop explanation';timer=setInterval(()=>{phase++;explanation();if(phase===3)stop();},1100);};
 $('step').onclick=()=>{stop();phase=phase===3?0:phase+1;explanation();};$('rewind').onclick=()=>{stop();phase=0;explanation();};
 reduced.addEventListener('change',()=>{if(reduced.matches)stop();});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe($('scatter'));
-$('save').onclick=()=>{try{localStorage.setItem(worldKey(),$('note').value);$('notestatus').textContent='Note saved on this device.';}catch{$('notestatus').textContent='Storage unavailable. Export the review to keep your note.';}};
-$('cancel').onclick=loadNote;$('clear').onclick=()=>{try{localStorage.removeItem(worldKey());$('note').value='';$('notestatus').textContent='Saved note cleared.';}catch{$('notestatus').textContent='Could not clear device storage.';}};
+$('note').addEventListener('input',()=>drafts.set(worldKey(),$('note').value));$('note').addEventListener('focus',stop);
+$('save').onclick=()=>{const key=worldKey(),value=$('note').value;tabSaved.set(key,value);drafts.delete(key);try{localStorage.setItem(key,value);$('notestatus').textContent='Note saved in this browser for this case.';}catch{$('notestatus').textContent='Note kept in this tab only. Browser storage refused the save; export it to keep a copy.';}};
+$('cancel').onclick=()=>{drafts.delete(worldKey());loadNote();};$('clear').onclick=()=>{const key=worldKey();try{localStorage.removeItem(key);drafts.delete(key);tabSaved.delete(key);$('note').value='';$('notestatus').textContent='Saved note cleared for this case.';}catch{$('notestatus').textContent='Could not clear browser storage. Your current note is still here.';}};
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('export').onclick=()=>download({world:current,note:$('note').value,input_sha256:index.raw_sha256,scope:'Authored Gaussian score diagnostic; no operational network detection, paper reproduction or safety certification.'},`gate-ledger-S${seed}-R${rho}-D${shift}.json`);
 $('preflight').onclick=async()=>{
@@ -87,6 +90,6 @@ $('preflight').onclick=async()=>{
 };
 $('customexport').onclick=()=>download(custom,'gate-ledger-local-receipt.json');
 for(const id of ['calfile','testfile'])$(id).onchange=()=>{custom=null;$('customexport').disabled=true;$('customresult').hidden=true;$('customstatus').textContent='Files changed. Run the preflight again to compute a current receipt.';};
-$('theme').onclick=()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';$('theme').textContent=light?'Dark theme':'Light theme';};
+$('theme').onclick=()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';$('theme').setAttribute('aria-pressed',String(light));};
 $('size').onclick=()=>{const large=$('size').getAttribute('aria-pressed')!=='true';$('size').setAttribute('aria-pressed',String(large));document.documentElement.style.fontSize=large?'20px':'16px';};
 start();
