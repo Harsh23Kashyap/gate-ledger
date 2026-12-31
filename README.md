@@ -38,7 +38,7 @@ A separate local CLI accepts the same conceptual columns:
 python3 score_preflight.py calibration.csv evaluation.csv > receipt.json
 ```
 
-Calibration header:`score,gate`. Evaluation header:`score,gate,label`. Gate and label are 0/1; label 1 means anomaly. Each file is limited to 5 MB and 100,000 rows. The browser intentionally supports only unquoted numeric CSV. Do not pass a non-benign calibration set while assuming it meets the calibration contract.
+Use `score,gate` as the calibration CSV header and `score,gate,label` as the evaluation CSV header. Gate and label are 0/1; label 1 means anomaly. Each file is limited to 5 MB and 100,000 rows. The browser intentionally supports only unquoted numeric CSV. Do not pass a non-benign calibration set while assuming it meets the calibration contract.
 
 The review desk also provides saved-cell selection, both score thresholds, a finite play/step explanation, browser-local notes, JSON receipts, larger text, and light/dark themes. Native QA scope and outstanding manual checks are recorded separately; automated arithmetic does not establish screen-reader usability.
 
