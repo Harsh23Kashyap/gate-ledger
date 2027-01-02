@@ -17,3 +17,5 @@
   .gate-track::after { content: ""; position: absolute; inset-block: -.15rem; left: 25%; border-inline-start: 2px dashed var(--ink); }
   .gate-target-label { color: var(--muted); }
 }
+
+details { min-width: 0; overflow-wrap: anywhere; }
